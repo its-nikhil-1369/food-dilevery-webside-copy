@@ -1,0 +1,40 @@
+{
+  "restaurants": [
+    {
+      "name": "Burger Hub",
+      "cuisine": "American, Fast Food",
+      "rating": 4.5,
+      "image": "assets/restaurants/burger-hub.jpg"
+    },
+    {
+      "name": "Pizza Planet",
+      "cuisine": "Italian, Pizza",
+      "rating": 4.7,
+      "image": "assets/restaurants/pizza-planet.jpg"
+    },
+    {
+      "name": "Spice Route",
+      "cuisine": "Indian, Biryani",
+      "rating": 4.3,
+      "image": "assets/restaurants/spice-route.jpg"
+    },
+    {
+      "name": "Sushi Samba",
+      "cuisine": "Japanese, Sushi",
+      "rating": 4.6,
+      "image": "assets/restaurants/sushi-samba.jpg"
+    },
+    {
+      "name": "The Dessert Bar",
+      "cuisine": "Desserts, Cakes, Ice Cream",
+      "rating": 4.8,
+      "image": "assets/restaurants/dessert-bar.jpg"
+    },
+    {
+      "name": "Green Bowl",
+      "cuisine": "Healthy, Salads, Vegan",
+      "rating": 4.4,
+      "image": "assets/restaurants/green-bowl.jpg"
+    }
+  ]
+}

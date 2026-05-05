@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Cart - TastyExpress</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-gray-50">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-white shadow-md fixed-top">
+    <div class="container">
+      <a class="navbar-brand text-2xl font-bold text-orange-500" href="index.html">TastyExpress</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+          <li class="nav-item"><a class="nav-link active" href="#">Cart</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Cart Header -->
+  <section class="pt-28 pb-10 text-center">
+    <h1 class="text-4xl font-bold text-orange-600">Your Cart 🛒</h1>
+    <p class="text-gray-600 mt-2">Review your items and proceed to checkout.</p>
+  </section>
+
+  <!-- Cart Items -->
+  <div class="container mb-5">
+    <div id="cartItems"></div>
+    <div class="text-end mt-4">
+      <h4>Total: ₹<span id="grandTotal">0</span></h4>
+      <button class="btn btn-success mt-2" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-orange-500 text-white text-center py-5 mt-10">
+    <p>&copy; 2025 TastyExpress. Thank you for ordering!</p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Cart Logic -->
+  <script>
+    function renderCart() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const container = $("#cartItems");
+      container.empty();
+
+      if (cart.length === 0) {
+        container.html("<p class='text-center text-muted'>Your cart is empty.</p>");
+        $("#grandTotal").text("0");
+        return;
+      }
+
+      let total = 0;
+      cart.forEach((item, index) => {
+        total += item.price * item.qty;
+
+        const html = `
+          <div class="card mb-3 p-3">
+            <div class="row g-3 align-items-center">
+              <div class="col-md-2">
+                <img src="${item.image}" class="img-fluid rounded" alt="${item.name}">
+              </div>
+              <div class="col-md-4">
+                <h5>${item.name}</h5>
+                <p class="text-muted">₹${item.price} x ${item.qty} = ₹${item.price * item.qty}</p>
+              </div>
+              <div class="col-md-3">
+                <input type="number" class="form-control qty-input" data-id="${item.id}" value="${item.qty}" min="1"/>
+              </div>
+              <div class="col-md-3 text-end">
+                <button class="btn btn-danger btn-sm remove-item" data-id="${item.id}">Remove</button>
+              </div>
+            </div>
+          </div>
+        `;
+        container.append(html);
+      });
+
+      $("#grandTotal").text(total);
+    }
+
+    $(document).ready(function () {
+      renderCart();
+
+      // Update quantity
+      $(document).on("change", ".qty-input", function () {
+        const id = $(this).data("id");
+        const qty = parseInt($(this).val());
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        const item = cart.find(i => i.id == id);
+        if (item && qty >= 1) {
+          item.qty = qty;
+          localStorage.setItem("cart", JSON.stringify(cart));
+          renderCart();
+        }
+      });
+
+      // Remove item
+      $(document).on("click", ".remove-item", function () {
+        const id = $(this).data("id");
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        cart = cart.filter(i => i.id != id);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        renderCart();
+      });
+
+      // Checkout
+      $("#checkoutBtn").click(function () {
+        alert("Thanks for your order! (Checkout not implemented)");
+        localStorage.removeItem("cart");
+        renderCart();
+      });
+    });
+  </script>
+</body>
+</html>

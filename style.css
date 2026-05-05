@@ -1,0 +1,123 @@
+/* === Global Typography === */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* === Navbar === */
+.navbar {
+  z-index: 1000;
+  transition: background 0.3s ease-in-out;
+}
+.navbar.scrolled {
+  background-color: #fff !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* === Hover Effects === */
+img:hover {
+  transform: scale(1.05);
+  transition: all 0.3s ease;
+}
+
+/* === Buttons === */
+.btn-warning {
+  background: linear-gradient(to right, #ffa500, #ff4500);
+  border: none;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(255, 165, 0, 0.4);
+}
+.btn-warning:hover {
+  background: linear-gradient(to right, #ff6347, #ff8c00);
+  box-shadow: 0 4px 16px rgba(255, 140, 0, 0.6);
+}
+
+/* === Hero Section === */
+section.hero {
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* === Category Icons === */
+.category-icon {
+  width: 80px;
+  margin-bottom: 10px;
+  transition: transform 0.3s ease;
+}
+.category-icon:hover {
+  transform: rotate(5deg) scale(1.1);
+}
+
+/* === Featured Restaurant Cards === */
+.restaurant-card {
+  background-color: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+.restaurant-card:hover {
+  transform: translateY(-6px);
+}
+.restaurant-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.restaurant-card h5 {
+  margin-top: 12px;
+  font-size: 1.25rem;
+}
+
+/* === Footer === */
+footer {
+  background: linear-gradient(to right, #ff6a00, #ee0979);
+}
+
+/* === Responsive Fixes === */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+  .hero p {
+    font-size: 1rem;
+  }
+}
+.cart-icon a {
+  color: white;
+  text-decoration: none;
+}
+
+header {
+  position: relative;
+}
+
+
+.cart-container {
+  position: absolute;
+  top: 0px;
+  right: 30px;
+}
+
+.cart-icon {
+  color: white;
+  font-size: 1.5em;
+  text-decoration: none;
+  position: relative;
+}
+
+#cart-count {
+  background: red;
+  border-radius: 50%;
+  color: white;
+  padding: 2px 8px;
+  font-size: 0.9em;
+  position: absolute;
+  top: -10px;
+  right: -15px;
+}
